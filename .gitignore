@@ -1,0 +1,22 @@
+# Ambiente local e credenciais
+.env
+.env.*
+!.env.example
+auth.json
+*.key
+*.pem
+
+# Dados, dependências e artefatos gerados
+*.sqlite*
+*.log
+node_modules/
+/backend/vendor/
+/frontend/dist/
+coverage/
+
+# Editores e sistema operacional
+.idea/
+.vscode/
+.fleet/
+.DS_Store
+Thumbs.db
