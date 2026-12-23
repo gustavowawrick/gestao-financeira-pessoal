@@ -1,0 +1,13 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 6
+    phpVersion: 80300
+    paths:
+        - app
+        - routes
+        - database/factories
+        - database/seeders
+    parallel:
+        maximumNumberOfProcesses: 1
