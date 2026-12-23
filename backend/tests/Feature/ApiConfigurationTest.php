@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Session\TokenMismatchException;
+use Illuminate\Support\Facades\Route;
 
 test('the application is healthy', function () {
     $this->get('/up')->assertOk();
@@ -39,7 +41,15 @@ test('the API exposes only the public fields of the signed-in user', function ()
             'id' => $user->id,
             'name' => $user->name,
             'email' => $user->email,
+            'timezone' => config('app.timezone'),
         ]]);
+});
+
+test('expired CSRF tokens return a predictable JSON response', function () {
+    Route::post('/api/test-expired', fn () => throw new TokenMismatchException);
+
+    $this->postJson('/api/test-expired')->assertStatus(419)
+        ->assertExactJson(['message' => 'Sessão expirada. Tente novamente.']);
 });
 
 test('Sanctum issues the CSRF cookie', function () {
