@@ -12,6 +12,8 @@ auth.json
 node_modules/
 /backend/vendor/
 /frontend/dist/
+/frontend/test-results/
+/frontend/playwright-report/
 coverage/
 
 # Editores e sistema operacional
